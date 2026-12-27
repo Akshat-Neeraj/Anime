@@ -1,0 +1,13 @@
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: '23 3 */2 * *'
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: >
+          curl --fail --silent --show-error --max-time 30 -X POST
+          "https://gqbprscvaucsacumpwop.supabase.co/rest/v1/rpc/is_admin_user"
+          -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxYnByc2N2YXVjc2FjdW1wd29wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYxMTM4OTAsImV4cCI6MjEwMTY4OTg5MH0.ddaEaixaAzsxt5lJ6kvtEiRkgR-6sfxthxryw5g40JU" -H "Content-Type: application/json" -d '{}'
